@@ -44,8 +44,8 @@ class InputDictionarySanityChecker:
         ExpectedTensor(
             "num_sequential_vectors", (None,), "Sequential entries per event", "float32"
         ),
-        ExpectedTensor("x", (None, 18, 7), "Point-cloud tensor (18 particles × 7 features)", "float32"),
-        ExpectedTensor("x_mask", (None, 18), "Mask for point-cloud slots", "bool"),
+        ExpectedTensor("x", (None, None, 7), "Point-cloud tensor (N particles × 7 features)", "float32"),
+        ExpectedTensor("x_mask", (None, None), "Mask for point-cloud slots", "bool"),
         ExpectedTensor("conditions", (None, None), "Event-level scalars", "float32"),
         ExpectedTensor("conditions_mask", (None, 1), "Mask for event-level scalars", "bool"),
     )

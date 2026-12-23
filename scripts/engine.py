@@ -348,6 +348,7 @@ class EveNetEngine(L.LightningModule):
                 global_loss_scale=self.global_generation_cfg.loss_scale,
                 event_loss_scale=self.recon_generation_cfg.loss_scale,
                 invisible_loss_scale=self.truth_generation_cfg.loss_scale,
+                conservation_loss_scale=self.truth_generation_cfg.get("conservation_loss_scale", 0.0),
                 device=device,
                 num_steps_global=self.global_diffusion_steps,
                 num_steps_point_cloud=self.point_cloud_diffusion_steps,
@@ -370,6 +371,11 @@ class EveNetEngine(L.LightningModule):
                 loss_raw["generation-truth"] = loss_head_dict["generation-truth"]
             if "generation-recon" in loss_head_dict:
                 loss_raw["generation-recon"] = loss_head_dict["generation-recon"]
+            if "generation-conservation" in loss_head_dict:
+                loss_raw["generation-conservation"] = (
+                    loss_head_dict["generation-conservation"]
+                    * self.truth_generation_cfg.get("conservation_loss_scale", 0.0)
+                )
 
         if self.segmentation_cfg.include and outputs["segmentation-cls"] is not None:
             seg_targets_cls = batch[self.target_segmentation_cls_key].to(device=device)
@@ -542,7 +548,7 @@ class EveNetEngine(L.LightningModule):
     def log_loss(self, loss, loss_head, loss_dict, prefix: str, batch_idx):
         for name, val in loss_head.items():
             if not self.simplified_log:
-                self.log(f"{prefix}/{name}", val, prog_bar=False, sync_dist=True)
+                self.log(f"{prefix}/{name}", val, prog_bar=False, sync_dist=True, on_step=False, on_epoch=True)
 
         if self.simplified_log:
             self.local_logger.log_real(
@@ -571,7 +577,7 @@ class EveNetEngine(L.LightningModule):
                         training=self.training,
                     )
 
-        self.log(f"{prefix}/loss", loss, prog_bar=True, sync_dist=True)
+        self.log(f"{prefix}/loss", loss, prog_bar=True, sync_dist=True, on_step=False, on_epoch=True)
         if self.local_logger is not None:
             self.local_logger.log_real(
                 {"loss": loss.item()},
