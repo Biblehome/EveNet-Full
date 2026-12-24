@@ -175,8 +175,6 @@ Training:
         energy_absolute: 0.0 # GeV
         momentum_relative: 0.0 # times the projectile momentum
         momentum_absolute: 0.0 # GeV
-        ion_mass_relative: 0.0 # times the Geant4 nuclear mass
-        ion_mass_absolute: 0.0 # GeV
         accuracy: 1.0e-5 # setOnShell repair tolerance
       weight_decay: *wd
       decoupled_weight_decay: *decouple_wd
