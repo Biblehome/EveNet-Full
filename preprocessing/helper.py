@@ -333,6 +333,7 @@ def process_dict(
             class_counts=class_counts,
             subprocess_counts=subprocess_counts,
             invisible=pdict['x_invisible'] if "x_invisible" in pdict else None,
+            invisible_mask=pdict['x_invisible_mask'] if "x_invisible_mask" in pdict else None,
             segment_class_counts=seg_class_cnt,
             segment_full_class_counts=seg_full_cnt,
             segment_regression=pdict["segmentation-momentum"] if "segmentation-momentum" in pdict else None,
