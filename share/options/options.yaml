@@ -169,7 +169,7 @@ Training:
       warm_up: true
       include: false # whether to build in network
       loss_scale: 1.0 # loss coefficient
-      conservation_loss_scale: 0.0 # weight of the four-momentum closure penalty
+      conservation_loss_scale: 0.0 # weight of the four-momentum closure penalty, zero skips the penalty
       conservation_limits: # closure thresholds, zero = no dead zone below the residual scale
         energy_relative: 0.0 # times the projectile kinetic energy
         energy_absolute: 0.0 # GeV
